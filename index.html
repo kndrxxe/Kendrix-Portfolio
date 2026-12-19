@@ -580,11 +580,6 @@
 
       let state = null;
 
-      (async () => {
-        state = await window.PortfolioStore.loadData();
-        render(); // or renderCerts() on certificates.html
-      })();
-
       function render() {
         const { profile, techStack, experience, certificates } = state;
         document.title = `${profile.name} | ${profile.role}`;
@@ -700,8 +695,6 @@
           openAdminFlow();
         }
       });
-      if (window.location.hash === "#admin") openAdminFlow();
-
       document.getElementById("close-auth").onclick = () =>
         document.getElementById("admin-auth-modal").classList.add("hidden");
       document.getElementById("close-drawer").onclick = () =>
@@ -828,12 +821,18 @@
           render();
         });
 
-      document.getElementById("reset-defaults").onclick = () => {
-        state = window.PortfolioStore.resetData();
+      document.getElementById("reset-defaults").onclick = async () => {
+        state = await window.PortfolioStore.resetData();
         render();
       };
 
-      render();
+      async function initialize() {
+        state = await window.PortfolioStore.loadData();
+        render();
+        if (window.location.hash === "#admin") openAdminFlow();
+      }
+
+      initialize();
     </script>
     <script>
       (() => {
