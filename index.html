@@ -578,7 +578,12 @@
         updateIcon();
       });
 
-      let state = window.PortfolioStore.loadData();
+      let state = null;
+
+      (async () => {
+        state = await window.PortfolioStore.loadData();
+        render(); // or renderCerts() on certificates.html
+      })();
 
       function render() {
         const { profile, techStack, experience, certificates } = state;
