@@ -8,7 +8,7 @@
   const DEFAULT_DATA = {
     profile: {
       name: "Kendrix Brosas",
-      location: "Liliw, Philippines",
+      location: "Liliw, Laguna Philippines",
       role: "Full Stack Web Developer",
       secondaryRole: "College Instructor",
       phone: "+639664179718",
