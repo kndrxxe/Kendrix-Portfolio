@@ -269,7 +269,7 @@
         updateIcon();
       });
 
-      let state = null;
+      let state = window.PortfolioStore.loadData();
       const form = document.getElementById("cert-crud-form");
 
       function renderCerts() {
@@ -323,6 +323,8 @@
           openAdmin();
         }
       });
+      if (window.location.hash === "#admin") openAdmin();
+
       document.getElementById("close-auth").onclick = () =>
         document.getElementById("admin-auth-modal").classList.add("hidden");
 
@@ -397,13 +399,7 @@
         }
       });
 
-      async function initialize() {
-        state = await window.PortfolioStore.loadData();
-        renderCerts();
-        if (window.location.hash === "#admin") openAdmin();
-      }
-
-      initialize();
+      renderCerts();
     </script>
     <script>
       (() => {

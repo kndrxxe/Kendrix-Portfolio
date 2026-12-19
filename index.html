@@ -578,7 +578,7 @@
         updateIcon();
       });
 
-      let state = null;
+      let state = window.PortfolioStore.loadData();
 
       function render() {
         const { profile, techStack, experience, certificates } = state;
@@ -695,6 +695,8 @@
           openAdminFlow();
         }
       });
+      if (window.location.hash === "#admin") openAdminFlow();
+
       document.getElementById("close-auth").onclick = () =>
         document.getElementById("admin-auth-modal").classList.add("hidden");
       document.getElementById("close-drawer").onclick = () =>
@@ -821,18 +823,12 @@
           render();
         });
 
-      document.getElementById("reset-defaults").onclick = async () => {
-        state = await window.PortfolioStore.resetData();
+      document.getElementById("reset-defaults").onclick = () => {
+        state = window.PortfolioStore.resetData();
         render();
       };
 
-      async function initialize() {
-        state = await window.PortfolioStore.loadData();
-        render();
-        if (window.location.hash === "#admin") openAdminFlow();
-      }
-
-      initialize();
+      render();
     </script>
     <script>
       (() => {
