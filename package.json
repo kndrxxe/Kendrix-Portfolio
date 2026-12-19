@@ -1,0 +1,8 @@
+{
+  "name": "kendrix-portfolio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
