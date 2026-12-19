@@ -1,11 +1,9 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/certificates",
-      "destination": "/certificates.html"
-    },
-    {
-      "source": "/certificates/",
       "destination": "/certificates.html"
     }
   ]
